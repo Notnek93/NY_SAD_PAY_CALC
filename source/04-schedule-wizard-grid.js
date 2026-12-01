@@ -626,7 +626,16 @@ function wizardStepNav(delta) {
     if (wizRoleEl && wizRoleEl.value.trim() === '') {
       wizRoleEl.classList.add('field-missing');
       wizRoleEl.focus();
-      alert('Please select your Assignment Role (C2, External Support, Facility Leadership, or General Purpose) before continuing.');
+      showToast('Please select your Assignment Role before continuing.');
+      return;
+    }
+    const zipEl = document.getElementById('wizPayZipInput');
+    const usesZip = (document.getElementById('wizPayLocationTypeSelect')?.value || 'zip') === 'zip';
+    const wantsBah = document.getElementById('wizBahEntitledCheck')?.checked !== false;
+    if (usesZip && wantsBah && zipEl && !/^\d{5}$/.test(zipEl.value.trim())) {
+      zipEl.classList.add('field-missing');
+      zipEl.focus();
+      showToast('Enter a 5-digit ZIP code for your BAH rate, or choose an MHA instead.');
       return;
     }
     const leaveBalanceEl = document.getElementById('wizStartingLeave');
@@ -742,14 +751,25 @@ function clearMissingFieldHighlights() {
   if (alertEl) alertEl.classList.remove('visible');
 }
 
+// Name, facility and chain of command can be skipped, but only when the user turns the option on.
+const OPTIONAL_REPORT_FIELDS = ['smNameInput', 'smFacilityInput', 'smLeaderInput'];
+
+function onSkipReportDetailsChange() {
+  if (document.getElementById('skipReportDetailsCheck')?.checked) clearMissingFieldHighlights();
+}
+
 function getMissingExportFields() {
+  const skipDetails = Boolean(document.getElementById('skipReportDetailsCheck')?.checked);
   return REQUIRED_EXPORT_FIELDS.filter(id => {
+    if (skipDetails && OPTIONAL_REPORT_FIELDS.includes(id)) return false;
     const el = document.getElementById(id);
     return !el || el.value.trim() === '';
   });
 }
 
 function openSettingsModal(guardModeAction) {
+  const skipBox = document.getElementById('skipReportDetailsCheck');
+  if (skipBox) skipBox.checked = false;
   clearMissingFieldHighlights();
   if (typeof syncPaySettingsInputs === 'function') syncPaySettingsInputs();
   pendingExportAction = guardModeAction || null;
@@ -877,9 +897,54 @@ function openRangeBuilderModal(slotOverride, statusOverride, dateOverrideIso) {
   const removeLastButton = document.getElementById('rangeRemoveLastPayPeriodButton');
   if (removeLastButton) removeLastButton.hidden = activePayPeriodCount <= 1;
 
+  resetRangeConfirm();
   onRangeStatusChange();
   card.classList.add('open');
   card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+let rangeConfirmSignature = '';
+let toastTimer = null;
+
+// Native alert() and confirm() are easy to miss (and invisible to some browsers), so the planner uses in-page messages.
+function showRangeMessage(text, isWarning) {
+  const el = document.getElementById('rangeMessage');
+  if (!el) return;
+  el.textContent = text || '';
+  el.hidden = !text;
+  el.classList.toggle('warn', Boolean(isWarning));
+}
+
+function resetRangeConfirm() {
+  rangeConfirmSignature = '';
+  showRangeMessage('');
+  const btn = document.getElementById('rangeApplyButton');
+  if (btn) btn.textContent = '✓ Apply to schedule';
+}
+
+function showToast(message, withUndo) {
+  let toast = document.getElementById('appToast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'appToast';
+    toast.className = 'app-toast';
+    toast.setAttribute('role', 'status');
+    document.body.appendChild(toast);
+  }
+  toast.innerHTML = '';
+  const text = document.createElement('span');
+  text.textContent = message;
+  toast.appendChild(text);
+  if (withUndo) {
+    const undo = document.createElement('button');
+    undo.type = 'button';
+    undo.textContent = 'Undo';
+    undo.addEventListener('click', () => { undoLastDayStatusChange(); toast.hidden = true; });
+    toast.appendChild(undo);
+  }
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toast.hidden = true; }, 8000);
 }
 
 function closeRangeBuilderModal() {
@@ -888,6 +953,7 @@ function closeRangeBuilderModal() {
 }
 
 function onTdyQualRadioChange() {
+  resetRangeConfirm();
   const yesRadio = document.getElementById('tdyQualRadio_yes');
   const isYes = Boolean(yesRadio && yesRadio.checked);
   const yesCard = document.getElementById('tdyQualCard_yes');
@@ -898,6 +964,7 @@ function onTdyQualRadioChange() {
 }
 
 function onRangeStatusChange() {
+  resetRangeConfirm();
   const mode = document.getElementById('rangeStatusSelect').value;
   const qualBox = document.getElementById('tdyQualBox');
   const transferRoleField = document.getElementById('transferRoleField');
@@ -946,11 +1013,11 @@ function applyPlannedDateRange() {
   const endDate = parseIsoDateLocal(endIso);
 
   if (!startDate || !endDate) {
-    alert('Choose a valid start date and end date.');
+    showRangeMessage('Choose a valid start date and end date.', true);
     return;
   }
   if (endDate < startDate) {
-    alert('The end date must be the same as or later than the start date.');
+    showRangeMessage('The end date must be the same as or later than the start date.', true);
     return;
   }
 
@@ -958,7 +1025,7 @@ function applyPlannedDateRange() {
   const firstPpStart = payPeriods[startPpIdx].start;
 
   if (startDate < firstPpStart) {
-    alert(`The start date (${formatFullDate(startDate)}) is before your schedule begins (${formatFullDate(firstPpStart)}). Change the starting pay period in Profile & Settings first.`);
+    showRangeMessage(`The start date (${formatFullDate(startDate)}) is before your schedule begins (${formatFullDate(firstPpStart)}). Change the starting pay period in Profile & Settings first.`, true);
     return;
   }
 
@@ -967,7 +1034,7 @@ function applyPlannedDateRange() {
   const totalDays = Math.floor((endDate.getTime() - startDate.getTime()) / 86400000) + 1;
 
   if (useTdyInTransit && totalDays < 3) {
-    alert('For a trip more than 120 miles away, this range must be at least 3 days so a TDY day falls between the two In-Transit dates. For a 1–2 day trip, close this planner and set each date individually; the planner will ask you to confirm before applying In-Transit.');
+    showRangeMessage('For a trip more than 120 miles away, this range must be at least 3 days so a TDY day falls between the two In-Transit dates. For a 1–2 day trip, close this planner and set each date individually; the planner will ask you to confirm before applying In-Transit.');
     return;
   }
 
@@ -975,11 +1042,51 @@ function applyPlannedDateRange() {
   const requiredSlots = Math.floor(endOffsetDays / 14) + 1;
   const transferRole = document.getElementById('transferRoleSelect')?.value || '';
   if (mode === 'transfer' && !ROLE_PP_INCENTIVE_BONUS[transferRole]) {
-    alert('Choose one of the four assignment roles for the transfer.');
+    showRangeMessage('Choose one of the four assignment roles for the transfer.', true);
     return;
   }
-  if (mode === 'transfer') captureLastDayStatusUndo();
-  else clearLastDayStatusUndo();
+
+  const statusFor = i => (mode === 'tdy'
+    ? (useTdyInTransit && (i === 0 || i === totalDays - 1) ? 'trv' : 'drl')
+    : mode);
+
+  // In-Transit days must connect On Shift with TDY, so the days on either side get set to On Shift.
+  const adjustDays = [];
+  if (useTdyInTransit) {
+    const neighbors = [[addDays(startDate, -1), 'before the first In-Transit day'], [addDays(endDate, 1), 'after the last In-Transit day']];
+    const fixable = ['rdo', 'lv', 'trv', 'incap'];
+    for (const [date, where] of neighbors) {
+      const offset = Math.floor((date.getTime() - firstPpStart.getTime()) / 86400000);
+      if (offset < 0) continue;
+      const slot = Math.floor(offset / 14);
+      const status = userSelections[slot]?.[offset % 14];
+      if (fixable.includes(status)) adjustDays.push({ slot, day: offset % 14, date, where, name: getStatusMeta(status).name });
+    }
+  }
+
+  // Anything that replaces real entries, or covers a lot of ground, needs a second tap to confirm.
+  let replaced = 0;
+  for (let i = 0; i < totalDays; i++) {
+    const offset = Math.floor((addDays(startDate, i).getTime() - firstPpStart.getTime()) / 86400000);
+    const current = userSelections[Math.floor(offset / 14)]?.[offset % 14];
+    if (current && current !== 'shift' && current !== 'rdo' && current !== statusFor(i)) replaced++;
+  }
+  const newPeriods = Math.max(0, requiredSlots - activePayPeriodCount);
+  const signature = [mode, startIso, endIso, useTdyInTransit].join('|');
+  if ((replaced > 0 || adjustDays.length > 0 || newPeriods >= 2 || totalDays > 14) && rangeConfirmSignature !== signature) {
+    const notes = [`This covers ${totalDays} days`];
+    if (replaced > 0) notes.push(`replaces ${replaced} day(s) that already have a status`);
+    adjustDays.forEach(a => notes.push(`sets ${formatFullDate(a.date)} (${a.where}, now ${a.name}) to On Shift`));
+    if (newPeriods > 0) notes.push(`adds ${newPeriods} pay period(s)`);
+    showRangeMessage(`${notes.join(', ')}. Tap Apply again to confirm; you can undo it afterward.`, true);
+    const btn = document.getElementById('rangeApplyButton');
+    if (btn) btn.textContent = '✓ Apply anyway';
+    rangeConfirmSignature = signature;
+    return;
+  }
+  resetRangeConfirm();
+
+  captureLastDayStatusUndo();
 
   const prevActiveCount = activePayPeriodCount;
   if (requiredSlots > activePayPeriodCount) {
@@ -992,33 +1099,10 @@ function applyPlannedDateRange() {
     }
   }
 
-  // In-Transit days must connect On Shift with TDY, so offer to set the days on either side to On Shift.
-  const adjustDays = [];
-  if (useTdyInTransit) {
-    const neighbors = [[addDays(startDate, -1), 'before the first In-Transit day'], [addDays(endDate, 1), 'after the last In-Transit day']];
-    const fixable = ['rdo', 'lv', 'trv', 'incap'];
-    for (const [date, where] of neighbors) {
-      const offset = Math.floor((date.getTime() - firstPpStart.getTime()) / 86400000);
-      if (offset < 0) continue;
-      const slot = Math.floor(offset / 14);
-      ensureSlotCapacity(slot + 1);
-      const day = offset % 14;
-      const status = userSelections[slot][day];
-      if (fixable.includes(status)) adjustDays.push({ slot, day, date, where, name: getStatusMeta(status).name });
-    }
-  }
-  if (adjustDays.length) {
-    const lines = adjustDays.map(a => `• ${formatFullDate(a.date)} (${a.where}) is currently ${a.name}`).join('\n');
-    const ok = confirm(`An In-Transit day would connect to a day that is not On Shift:\n\n${lines}\n\nIn-Transit days must sit between On Shift and TDY. Change the schedule around it so it reads On Shift, In-Transit, TDY, In-Transit, On Shift?\n\nOK = change those dates to On Shift and apply the TDY.\nCancel = make no changes.`);
-    if (!ok) {
-      activePayPeriodCount = prevActiveCount;
-      return;
-    }
-    adjustDays.forEach(a => {
-      removeTransferEventForDate(toIsoDate(a.date));
-      userSelections[a.slot][a.day] = 'shift';
-    });
-  }
+  adjustDays.forEach(a => {
+    removeTransferEventForDate(toIsoDate(a.date));
+    userSelections[a.slot][a.day] = 'shift';
+  });
 
   let firstModifiedSlot = -1;
   let removedTransferEvent = adjustDays.length > 0;
@@ -1053,6 +1137,7 @@ function applyPlannedDateRange() {
   closeRangeBuilderModal();
   buildAllPayPeriodGrids();
   saveStateToLocalStorage();
+  showToast(`Applied ${getStatusMeta(mode === 'tdy' ? 'drl' : mode).name} to ${totalDays} day(s).`, true);
   offerLongTdyRefrad();
 
   if (firstModifiedSlot >= 0) {

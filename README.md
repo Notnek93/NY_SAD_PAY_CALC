@@ -218,6 +218,16 @@ For Empire Shield and deployments, the same rule applies: start with the mission
 
 Version numbers: small fixes and tweaks bump the last digit (1.0.1), new features bump the middle digit (1.1.0), and a complete overhaul bumps the first digit (2.0.0).
 
+### v1.3.6
+
+Fixes from a full walkthrough test.
+
+- `source/04-schedule-wizard-grid.js`, `source/02-planner-ui.html`: the date range planner no longer uses pop-up dialogs. Errors show inline in the planner, and the 120+ mile In-Transit range no longer stalls on a hidden confirm. Ranges that replace existing statuses, add 2+ pay periods, run longer than 14 days, or change the days next to In-Transit show a summary and need a second tap on Apply. Every range apply shows a toast with Undo (`showRangeMessage()`, `showToast()`).
+- `source/04-schedule-wizard-grid.js`: the wizard checks the ZIP code (when BAH is on) and the assignment role at the pay step, with a toast instead of a pop-up.
+- `source/04-schedule-wizard-grid.js`, `source/02-planner-ui.html`: the report details prompt has a "Skip these details" checkbox, off by default. Turning it on lets the DA6 and report print with blank name, facility, and chain of command lines.
+- `source/01-theme-and-layout.css`: the "already using the installed app" note no longer shows in a normal browser tab. Name and facility placeholders are neutral.
+- `tests/in-transit-policy.test.js`: updated for the two-tap flow.
+
 ### v1.3.5
 
 Add to Home Screen help on phone.

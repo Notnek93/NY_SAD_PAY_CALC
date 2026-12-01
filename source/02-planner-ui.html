@@ -348,6 +348,10 @@
     <div class="settings-body">
       <div class="settings-guard-alert" id="settingsGuardAlert">
         ⚠️ Complete the highlighted service member and chain of command details before downloading the Duty Plan Report.
+        <label class="skip-details-option">
+          <input type="checkbox" id="skipReportDetailsCheck" onchange="onSkipReportDetailsChange()">
+          <span>Skip these details. The name, facility and chain of command lines will print blank so I can write them in.</span>
+        </label>
       </div>
 
       <details class="settings-advanced-details" id="cocReportDetails">
@@ -357,13 +361,13 @@
       <div class="settings-grid-2">
         <div class="field-group" id="fg_smNameInput">
           <label for="smNameInput">Service member (rank, last, first)</label>
-          <input type="text" id="smNameInput" class="top-input" placeholder="e.g. SPC Lee, Kenton" oninput="onUserMetadataInput()">
+          <input type="text" id="smNameInput" class="top-input" placeholder="Rank, Last, First" oninput="onUserMetadataInput()">
           <span class="field-missing-hint">Required for the Duty Plan Report</span>
         </div>
 
         <div class="field-group" id="fg_smFacilityInput">
           <label for="smFacilityInput">Facility or assignment</label>
-          <input type="text" id="smFacilityInput" class="top-input" placeholder="e.g. Cayuga CF" oninput="onUserMetadataInput()">
+          <input type="text" id="smFacilityInput" class="top-input" placeholder="e.g. Facility name" oninput="onUserMetadataInput()">
           <span class="field-missing-hint">Required for the Duty Plan Report</span>
         </div>
 
@@ -704,7 +708,7 @@
        ==================================================================================== -->
   <div class="header-top">
     <div>
-      <div class="calc-title">NY SAD Duty, Leave &amp; Pay Planner <span class="app-version">v1.3.5</span></div>
+      <div class="calc-title">NY SAD Duty, Leave &amp; Pay Planner <span class="app-version">v1.3.6</span></div>
       <div class="calc-sub">All data stays private on this device</div>
     </div>
 
@@ -811,18 +815,19 @@
 
       <div class="range-field">
         <label for="rangeStartDate" id="rangeStartLabel">Start Date</label>
-        <input type="date" id="rangeStartDate" class="range-input">
+        <input type="date" id="rangeStartDate" class="range-input" oninput="resetRangeConfirm()">
       </div>
       <div class="range-field" id="rangeEndField">
         <label for="rangeEndDate">End Date</label>
-        <input type="date" id="rangeEndDate" class="range-input">
+        <input type="date" id="rangeEndDate" class="range-input" oninput="resetRangeConfirm()">
       </div>
     </div>
     <div class="range-helper-note" id="rangeHelperNote">
       Applies SAD Leave to every date from start through end, including both dates. Adds pay periods if needed.
     </div>
+    <div class="range-message" id="rangeMessage" role="alert" hidden></div>
     <div class="range-btn-row">
-      <button type="button" class="range-apply-btn" onclick="applyPlannedDateRange()">✓ Apply to schedule</button>
+      <button type="button" class="range-apply-btn" id="rangeApplyButton" onclick="applyPlannedDateRange()">✓ Apply to schedule</button>
       <button type="button" class="range-cancel-btn" onclick="closeRangeBuilderModal()">Cancel</button>
     </div>
     <div class="range-extra-actions">
