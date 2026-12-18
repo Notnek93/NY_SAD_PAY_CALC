@@ -2925,6 +2925,17 @@ body::after {
   </div>
 </div>
 
+<!-- Policy Brief Modal (Review Highlighted Issue) -->
+<div class="sp-conflict-backdrop" id="policyBriefBackdrop" onclick="if(event.target===this)closePolicyBriefModal()">
+  <div class="sp-conflict-dialog" role="dialog" aria-modal="true" aria-labelledby="policyBriefTitle">
+    <div class="sp-conflict-header danger-mode">
+      <h3 id="policyBriefTitle">❌ Policy Brief</h3>
+      <button type="button" class="sop-close-x" onclick="closePolicyBriefModal()">✕</button>
+    </div>
+    <div class="sp-conflict-body" id="policyBriefBody"></div>
+  </div>
+</div>
+
 <!-- How-To / SOP Modal -->
 <div class="sop-modal-backdrop" id="sopModalBackdrop">
   <div class="sop-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="sopModalTitle">
@@ -3544,6 +3555,7 @@ document.addEventListener('keydown', function(e) {
     closeRangeBuilderModal();
     closeInlineStatusPicker();
     closeSpConflictModal();
+    closePolicyBriefModal();
   }
 });
 
@@ -6776,6 +6788,7 @@ function policyReferenceLink(label) {
    ONE-TAP ERROR JUMP BANNER (STICKY TOP BAR)
    ==================================================================================== */
 let firstErrorSlotIdx = -1;
+let lastPerPpErrors = [];
 
 function updateErrorJumpBanner(perPpErrors) {
   const banner = document.getElementById('errorJumpBanner');
@@ -6816,8 +6829,95 @@ function updateErrorJumpBanner(perPpErrors) {
   }
 }
 
+function describePolicyError(html) {
+  const el = document.createElement('div');
+  el.innerHTML = html;
+  const text = el.textContent;
+  const rules = [
+    [/Exhausted SAD Leave/, {
+      policy: 'NYS SAD DOCCS Leave Policy (Eff. 03 DEC 2026)',
+      section: 'Para 5 (Procedures), 6.c and 6.d (Accruals)',
+      rule: 'Leave is earned each pay period and may be used starting the next payroll period. It cannot be used in advance. Once leave is exhausted, any absence is REFRAD non-paid (N), and Pass Days cannot be coded and will be recouped.',
+      fix: 'Remove or move the leave on the highlighted date, or wait until enough leave has accrued.'
+    }],
+    [/Leave Bookend|Rescinded 22 OCT/, {
+      policy: 'SAD Pass Policy (Eff. 03 DEC 2026) and SAD Leave Policy (Eff. 03 DEC 2026)',
+      section: 'Pass Policy Para 1.j; Leave Policy Para 2.c',
+      rule: 'SAD Leave cannot be used on both sides ("bookends") of Pass Day(s) (RDO) and/or a Special Pass (Holiday). Pass Days may be used on the front or back end of leave, but not both.',
+      fix: 'Change the leave day on one side of the pass to On Shift, or move the pass.'
+    }],
+    [/RDO Limit Exceeded/, {
+      policy: 'SAD Pass Policy (Eff. 03 DEC 2026)',
+      section: 'Para 1.b (Table 1-1 Standard, Table 1-2 Alternate 4/3), Para 1.e',
+      rule: 'Pass Days (RDOs) are earned from Present for Duty, SAD Leave, In-Transit, and Special Pass days in the pay period. They must be used in the pay period earned and cannot be carried over or accrued. If you did not earn the Pass Days, the absence must be charged.',
+      fix: 'Reduce the RDOs in this pay period to the number authorized, or change the extra ones to On Shift or Leave.'
+    }],
+    [/Minimum 3/, {
+      policy: 'SAD Pass Policy (Eff. 03 DEC 2026)',
+      section: 'Para 1.d',
+      rule: 'A Service Member must be present for duty at least 3 days in a pay period to be afforded a paid Pass Day.',
+      fix: 'Add On Shift days or remove the RDOs in this pay period.'
+    }],
+    [/In-Transit.*(immediately|MUST|must|Day 2|Day 13)|Modeled/, {
+      policy: 'JTF Sentinel Policy Change 2 (01 APR 2026) and SAD Pass Policy (Eff. 03 DEC 2026)',
+      section: 'JTF Sentinel Para 9.b (PDF p.3) and 4.e (PDF p.2); Pass Policy Para 1.i',
+      rule: 'In-Transit days connect On Shift with TDY. They cannot sit directly next to an RDO, SAD Leave, or Special Pass day, and a Pass Day cannot be used immediately after an in-transit day. The next day must be Present for Duty.',
+      fix: 'Change the neighboring day so In-Transit sits between On Shift and TDY, then recheck.'
+    }],
+    [/Special Pass Once-Only/, {
+      policy: 'NYS SAD Special Holiday Pass Memo (02 OCT 2026)',
+      section: 'Para 2',
+      rule: 'Only 1 Special Pass day is authorized per holiday across all pay periods.',
+      fix: 'Keep the Special Pass on one day and change the others.'
+    }],
+    [/Weekend Holiday|Special Holiday Pass Memo/, {
+      policy: 'NYS SAD Special Holiday Pass Memo (02 OCT 2026)',
+      section: 'Para 2 and 5',
+      rule: 'A holiday must be coded Special Pass, On Shift, or TDY. A weekend holiday cannot be RDO + RDO or pair On Shift with RDO; use Special Pass instead.',
+      fix: 'Set the holiday day to Special Pass (or On Shift / TDY where allowed).'
+    }],
+    [/TDY of \d+\+ Days/, {
+      policy: 'DOCCS SAD mission TDY limit',
+      section: 'See the message on the pay period',
+      rule: 'The mission does not permit TDY of 45 days or more, and leave will not be kept either.',
+      fix: 'Break up the TDY run before it reaches 45 days.'
+    }]
+  ];
+  const hit = rules.find(([re]) => re.test(text));
+  const cite = el.querySelector('.policy-cite');
+  return Object.assign({ message: text, citeText: cite ? cite.textContent : '' }, hit ? hit[1] : {
+    policy: 'See the citation in the message',
+    section: cite ? cite.textContent : '',
+    rule: 'This schedule breaks the rule cited in the message.',
+    fix: 'Tap a red-highlighted date, choose an allowed duty status, and the planner will recheck.'
+  });
+}
+
+function closePolicyBriefModal() {
+  const backdrop = document.getElementById('policyBriefBackdrop');
+  if (backdrop) backdrop.classList.remove('open');
+}
+
+function openPolicyBriefModal(errs) {
+  const backdrop = document.getElementById('policyBriefBackdrop');
+  const body = document.getElementById('policyBriefBody');
+  if (!backdrop || !body || !errs.length) return;
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const d = describePolicyError(errs[0]);
+  const more = errs.length > 1 ? `<p class="sp-conflict-note">${errs.length - 1} more issue${errs.length > 2 ? 's' : ''} in this pay period. Fix this one and the planner will recheck.</p>` : '';
+  body.innerHTML =
+    `<div class="sp-conflict-callout danger-callout">${esc(d.message)}</div>` +
+    `<p><strong>Policy in effect:</strong> ${esc(d.policy)}</p>` +
+    `<p><strong>Section / paragraph:</strong> ${esc(d.section)}</p>` +
+    `<p><strong>Why it is an error:</strong> ${esc(d.rule)}</p>` +
+    `<p><strong>How to fix:</strong> ${esc(d.fix)}</p>` + more +
+    `<button type="button" class="status-sheet-close" onclick="closePolicyBriefModal()">Show me on the calendar</button>`;
+  backdrop.classList.add('open');
+}
+
 function jumpToFirstPolicyError() {
   if (firstErrorSlotIdx < 0) return;
+  openPolicyBriefModal([...new Set(lastPerPpErrors[firstErrorSlotIdx] || [])]);
 
   const alertsContainer = document.getElementById(`alerts_${firstErrorSlotIdx}`);
   const firstAlert = alertsContainer ? alertsContainer.querySelector('.alert-error') : null;
@@ -7422,7 +7522,7 @@ function calculateAllPayPeriodsNow() {
         if (rdoSelected > 0) {
           for (let d = 0; d < 14; d++) if (effectiveSelections[s][d] === 'rdo') flagCard(s, d);
           perPpErrors[s].push(
-            `${policyReferenceLink('RDO Policy, Para 6.b:', null)} ` +
+            `${policyReferenceLink('SAD Pass Policy (Eff. 03 DEC 2026), Para 1.d:', null)} ` +
             `Minimum 3 "Present for Duty" (On Shift) days required within a pay period to earn paid Pass Days (currently ${shiftCount} On Shift days, but ${rdoSelected} RDOs selected).`
           );
         }
@@ -7517,7 +7617,7 @@ function calculateAllPayPeriodsNow() {
         const limit = checkRdoLimit(rdoSelected, incapCount, rdoEarned);
         if (limit.plannedOver) {
           for (let d = 0; d < 14; d++) if (effectiveSelections[s][d] === 'rdo') flagCard(s, d);
-          perPpErrors[s].push(`${policyReferenceLink(`RDO Limit Exceeded (${tableCite}), Para 6.b:`, null)} Selected ${rdoSelected - incapCount} RDOs, exceeding ${rdoEarned} authorized for this pay period.`);
+          perPpErrors[s].push(`${policyReferenceLink(`RDO Limit Exceeded (${tableCite}), SAD Pass Policy (Eff. 03 DEC 2026), Para 1.b:`, null)} Selected ${rdoSelected - incapCount} RDOs, exceeding ${rdoEarned} authorized for this pay period.`);
         }
         if (limit.incapWarning) {
           perPpWarnings[s].push(`<span class="policy-cite">INCAP (SICK CALL) After All RDOs Used:</span> INCAP counts as an RDO. If this is a sick call after all RDOs were used, note that one RDO is removed from the following pay period.`);
@@ -7610,7 +7710,7 @@ function calculateAllPayPeriodsNow() {
     findLeaveBookends(timeline.map(t => t.st), st => st === 'rdo' || isSpecialPassStatus(st)).forEach(({ lvEnd, next }) => {
       for (let k = lvEnd; k <= next; k++) flagCard(timeline[k].s, timeline[k].d);
       perPpErrors[timeline[next].s].push(
-        `<span class="policy-cite">Leave Bookend Rule:</span> ` +
+        `<span class="policy-cite">Leave Bookend Rule (SAD Pass Policy Para 1.j; SAD Leave Policy Para 2.c):</span> ` +
         `SAD Leave cannot be on both sides of an RDO and/or Special Pass (${timeline[lvEnd].label} through ${timeline[next].label}). Leave can be preceded and followed by a pass, but not the other way around.`
       );
     });
