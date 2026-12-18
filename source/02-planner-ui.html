@@ -581,6 +581,17 @@
   </div>
 </div>
 
+<!-- Policy Brief Modal (Review Highlighted Issue) -->
+<div class="sp-conflict-backdrop" id="policyBriefBackdrop" onclick="if(event.target===this)closePolicyBriefModal()">
+  <div class="sp-conflict-dialog" role="dialog" aria-modal="true" aria-labelledby="policyBriefTitle">
+    <div class="sp-conflict-header danger-mode">
+      <h3 id="policyBriefTitle">❌ Policy Brief</h3>
+      <button type="button" class="sop-close-x" onclick="closePolicyBriefModal()">✕</button>
+    </div>
+    <div class="sp-conflict-body" id="policyBriefBody"></div>
+  </div>
+</div>
+
 <!-- How-To / SOP Modal -->
 <div class="sop-modal-backdrop" id="sopModalBackdrop">
   <div class="sop-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="sopModalTitle">

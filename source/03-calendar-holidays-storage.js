@@ -203,6 +203,7 @@ document.addEventListener('keydown', function(e) {
     closeRangeBuilderModal();
     closeInlineStatusPicker();
     closeSpConflictModal();
+    closePolicyBriefModal();
   }
 });
 
