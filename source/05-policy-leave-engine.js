@@ -89,6 +89,7 @@ let firstErrorSlotIdx = -1;
 let lastPerPpErrors = [];
 
 function updateErrorJumpBanner(perPpErrors) {
+  lastPerPpErrors = perPpErrors;
   const banner = document.getElementById('errorJumpBanner');
   const textEl = document.getElementById('errorJumpText');
   if (!banner || !textEl) return;
