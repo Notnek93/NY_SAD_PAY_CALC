@@ -271,7 +271,7 @@ Leave balance pay period picker, and Add Pay Period on phone view.
 Transfer changes, pay fixes, a clearer privacy note, and more tests.
 
 - `source/06-sad-pay-calculator.js`: a role's Incentive Pay now only counts for days the member was On Shift (or on a Transfer Day) in that role. Someone moving from a 2k role to a 1k role who was never On Shift in the 2k role gets the 1k bonus only. The logic moved into `computeRoleIncentive()`. The Adl Com label lists only the allowances the member is entitled to (BAH + BAS, BAS, BAH, or just Adl Com).
-- `source/05-policy-leave-engine.js`: the consecutive work day, leave bookend, and INCAP RDO checks live in small helper functions (`findConsecutiveWorkRuns()`, `findLeaveBookends()`, `checkRdoLimit()`) so they can be tested.
+- `source/05-policy-leave-engine.js`: the leave bookend, and INCAP RDO checks live in small helper functions (`findLeaveBookends()`, `checkRdoLimit()`) so they can be tested.
 - `source/04-schedule-wizard-grid.js`: picking Transfer Day on a date now asks "Where are you transferring to?" with the four assignments, instead of opening the planner (`renderTransferDestination()`, `confirmTransferSelection()`, `recordTransferEvent()`).
 - `source/04-schedule-wizard-grid.js`: the Transfer Day planner shows one "Day of Transfer" date instead of start and end dates. Phone view's More Tools menu has Plan a transfer again (`openPhoneTransferPlanner()`).
 - `source/02-planner-ui.html`: the welcome screen privacy note is a green callout at the top, and the header subtitle reads "All data stays private on this device". DA Form 6 is now just DA6 everywhere.

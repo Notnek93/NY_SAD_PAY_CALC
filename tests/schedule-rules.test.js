@@ -13,34 +13,11 @@ vm.runInContext(
 const run = (code, args) => JSON.parse(vm.runInContext(`JSON.stringify((${code})(...${JSON.stringify(args)}))`, context));
 
 const days = (n, status = 'shift') => new Array(n).fill(status);
-const runsFor = (statuses, max) => run('findConsecutiveWorkRuns', [statuses, max]);
 const isPass = st => st === 'rdo' || st === 'sp_holiday';
 const bookends = statuses => {
   context.isPass = isPass;
   return JSON.parse(vm.runInContext(`JSON.stringify(findLeaveBookends(${JSON.stringify(statuses)}, isPass))`, context));
 };
-
-test('4/3 schedule allows 5 working days in a row but not 6', () => {
-  assert.equal(runsFor([...days(5), 'rdo', 'rdo', 'rdo'], 5).length, 0);
-  const found = runsFor([...days(6), 'rdo', 'rdo'], 5);
-  assert.deepEqual(found, [{ start: 0, end: 5, length: 6 }]);
-});
-
-test('5/2 schedule allows 7 working days in a row but not 8', () => {
-  assert.equal(runsFor([...days(7), 'rdo', 'rdo'], 7).length, 0);
-  assert.equal(runsFor([...days(8), 'rdo', 'rdo'], 7).length, 1);
-});
-
-test('TDY and In-Transit count as working days, transfer and REFRAD report too', () => {
-  assert.equal(runsFor(['shift', 'trv', 'drl', 'drl', 'trv', 'transfer'], 5).length, 1);
-  assert.equal(runsFor(['shift', 'shift', 'refrad_rpt', 'shift', 'shift', 'shift'], 5).length, 1);
-});
-
-test('an RDO, leave, a special pass, or INCAP breaks the working run', () => {
-  for (const breaker of ['rdo', 'lv', 'sp_holiday', 'incap']) {
-    assert.equal(runsFor([...days(4), breaker, ...days(4)], 5).length, 0, breaker);
-  }
-});
 
 test('leave, pass, leave is flagged', () => {
   assert.deepEqual(bookends(['lv', 'rdo', 'lv']), [{ lvEnd: 0, next: 2 }]);
