@@ -6722,22 +6722,6 @@ function getLeaveCapResumeThreshold(maxCap = MAX_LEAVE_DAYS, bufferDays = LEAVE_
   return Math.round((maxCap - safeBuffer) * 100) / 100;
 }
 
-// Runs of working days longer than maxRun. Leave, passes, and INCAP break a run.
-function findConsecutiveWorkRuns(statuses, maxRun) {
-  const working = ['shift', 'transfer', 'refrad_rpt', 'trv', 'drl'];
-  const runs = [];
-  let start = -1;
-  for (let i = 0; i <= statuses.length; i++) {
-    if (i < statuses.length && working.includes(statuses[i])) {
-      if (start === -1) start = i;
-      continue;
-    }
-    if (start !== -1 && i - start > maxRun) runs.push({ start, end: i - 1, length: i - start });
-    start = -1;
-  }
-  return runs;
-}
-
 // TDY runs of at least minDays in a row (In-Transit days count as part of the trip).
 function findLongTdyRuns(statuses, minDays) {
   const runs = [];
@@ -7631,15 +7615,6 @@ function calculateAllPayPeriodsNow() {
       );
     });
   }
-
-  const maxConsecutiveWork = schedType === 'alt' ? 5 : 7;
-  findConsecutiveWorkRuns(timeline.map(t => t.st), maxConsecutiveWork).forEach(run => {
-    for (let k = run.start; k <= run.end; k++) flagCard(timeline[k].s, timeline[k].d);
-    perPpErrors[timeline[run.start + maxConsecutiveWork].s].push(
-      `<span class="policy-cite">Consecutive Work Days (${schedType === 'alt' ? '4/3' : '5/2'} Schedule):</span> ` +
-      `${run.length} working days in a row (${timeline[run.start].label} through ${timeline[run.end].label}). No more than ${maxConsecutiveWork} in a row are authorized, so the run must be broken up.`
-    );
-  });
 
   const TDY_REFRAD_DAYS = 45;
   findLongTdyRuns(timeline.map(t => t.st), TDY_REFRAD_DAYS).forEach(run => {
