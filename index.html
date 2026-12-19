@@ -6886,7 +6886,9 @@ function describePolicyError(html) {
   ];
   const hit = rules.find(([re]) => re.test(text));
   const cite = el.querySelector('.policy-cite');
-  return Object.assign({ message: text, citeText: cite ? cite.textContent : '' }, hit ? hit[1] : {
+  const bk = el.querySelector('[data-bk]');
+  const bookendCells = bk ? bk.getAttribute('data-bk').split(',').map(c => c.split(':').map(Number)) : null;
+  return Object.assign({ message: text, citeText: cite ? cite.textContent : '', bookendCells }, hit ? hit[1] : {
     policy: 'See the citation in the message',
     section: cite ? cite.textContent : '',
     rule: 'This schedule breaks the rule cited in the message.',
@@ -6897,6 +6899,25 @@ function describePolicyError(html) {
 function closePolicyBriefModal() {
   const backdrop = document.getElementById('policyBriefBackdrop');
   if (backdrop) backdrop.classList.remove('open');
+}
+
+function buildBookendFixHtml(cells) {
+  if (!cells || !cells.length) return '';
+  const startPpIdx = parseInt(document.getElementById('ppSelect').value, 10);
+  const rows = cells.map(([s, d]) => {
+    const pp = payPeriods[startPpIdx + s];
+    if (!pp) return '';
+    const meta = getStatusMeta(effectiveSelections[s][d]);
+    const name = meta ? meta.name : effectiveSelections[s][d];
+    return `<button type="button" class="status-sheet-close" onclick="fixBookendDay(${s},${d})">` +
+      `${formatFullDate(addDays(pp.start, d))} (${name}) → On Shift</button>`;
+  }).join('');
+  return `<p><strong>Which date do you want to change to On Shift?</strong></p>${rows}`;
+}
+
+function fixBookendDay(s, d) {
+  closePolicyBriefModal();
+  setDayStatusDirect(s, d, 'shift');
 }
 
 function openPolicyBriefModal(errs) {
@@ -6911,7 +6932,7 @@ function openPolicyBriefModal(errs) {
     `<p><strong>Policy in effect:</strong> ${esc(d.policy)}</p>` +
     `<p><strong>Section / paragraph:</strong> ${esc(d.section)}</p>` +
     `<p><strong>Why it is an error:</strong> ${esc(d.rule)}</p>` +
-    `<p><strong>How to fix:</strong> ${esc(d.fix)}</p>` + more +
+    `<p><strong>How to fix:</strong> ${esc(d.fix)}</p>` + buildBookendFixHtml(d.bookendCells) + more +
     `<button type="button" class="status-sheet-close" onclick="closePolicyBriefModal()">Show me on the calendar</button>`;
   backdrop.classList.add('open');
 }
@@ -7710,10 +7731,12 @@ function calculateAllPayPeriodsNow() {
   if (ENFORCE_BOOKEND_RULE) {
     findLeaveBookends(timeline.map(t => t.st), st => st === 'rdo' || isSpecialPassStatus(st)).forEach(({ lvEnd, next }) => {
       for (let k = lvEnd; k <= next; k++) flagCard(timeline[k].s, timeline[k].d);
-      perPpErrors[timeline[next].s].push(
-        `<span class="policy-cite">Leave Bookend Rule (SAD Pass Policy Para 1.j; SAD Leave Policy Para 2.c):</span> ` +
-        `SAD Leave cannot be on both sides of an RDO and/or Special Pass (${timeline[lvEnd].label} through ${timeline[next].label}). Leave can be preceded and followed by a pass, but not the other way around.`
-      );
+      const cells = timeline.slice(lvEnd, next + 1).map(t => `${t.s}:${t.d}`).join(',');
+      const msg =
+        `<span class="policy-cite" data-bk="${cells}">Leave Bookend Rule (SAD Pass Policy Para 1.j; SAD Leave Policy Para 2.c):</span> ` +
+        `SAD Leave cannot be on both sides of an RDO and/or Special Pass (${timeline[lvEnd].label} through ${timeline[next].label}). Leave can be preceded and followed by a pass, but not the other way around.`;
+      // Show the error on every pay period the bookend spans, not just the last one.
+      new Set(timeline.slice(lvEnd, next + 1).map(t => t.s)).forEach(slot => perPpErrors[slot].push(msg));
     });
   }
 
