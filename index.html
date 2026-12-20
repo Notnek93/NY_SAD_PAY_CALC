@@ -2477,20 +2477,20 @@ body::after {
         </div>
       </div>
 
-      <!-- Step 3: Schedule & RDOs -->
+      <!-- Step 3: Schedule & Pass Days -->
       <div class="wizard-step" id="wizardStep_5">
-        <h3 class="wizard-step-title">5. Shift Schedule &amp; Regular RDOs</h3>
-        <p class="wizard-step-desc">Choose your shift cadence and regular RDO block. Holiday Special Passes on regular RDOs can auto-apply where eligible.</p>
+        <h3 class="wizard-step-title">5. Shift Schedule &amp; Regular Pass Days</h3>
+        <p class="wizard-step-desc">Choose your shift cadence and regular Pass Day block. Holiday Special Passes on regular Pass Days can auto-apply where eligible.</p>
         <div class="wizard-form-stack">
           <div class="field-group">
             <label for="wizSchedSelect">Shift Schedule Type</label>
             <select id="wizSchedSelect" class="top-select" onchange="onWizardSchedChange()">
-              <option value="alt">10–12 Hr Shift — 4/3 (6 RDOs / PP)</option>
-              <option value="std">8 Hr Shift — 5/2 (4 RDOs / PP)</option>
+              <option value="alt">10–12 Hr Shift — 4/3 (6 Pass Days / PP)</option>
+              <option value="std">8 Hr Shift — 5/2 (4 Pass Days / PP)</option>
             </select>
           </div>
           <div class="field-group">
-            <label for="wizRdoSelect">Regular RDO Preset</label>
+            <label for="wizRdoSelect">Regular Pass Day Preset</label>
             <select id="wizRdoSelect" class="top-select"></select>
           </div>
         </div>
@@ -2756,8 +2756,8 @@ body::after {
         <div class="field-group">
           <label for="schedSelect">Shift schedule</label>
           <select id="schedSelect" class="top-select" onfocus="this.dataset.previousValue=this.value" onchange="onScheduleTypeChange(this)">
-            <option value="alt">10–12 Hr Shift — 4/3 (6 RDOs / PP)</option>
-            <option value="std">8 Hr Shift — 5/2 (4 RDOs / PP)</option>
+            <option value="alt">10–12 Hr Shift — 4/3 (6 Pass Days / PP)</option>
+            <option value="std">8 Hr Shift — 5/2 (4 Pass Days / PP)</option>
           </select>
           <span class="field-helper">Changing this resets the day statuses in all open pay periods to the default pattern.</span>
         </div>
@@ -2771,7 +2771,7 @@ body::after {
         <div class="field-group">
           <label for="rdoPresetSelect">Regular day-off pattern for all open pay periods</label>
           <select id="rdoPresetSelect" class="top-select" onchange="if(this.value) applyRdoPresetAll(this.value)">
-            <option value="">Choose RDOs</option>
+            <option value="">Choose Pass Days</option>
           </select>
         </div>
         <button type="button" class="btn-action" onclick="confirmApplyDefaultPatternAll()">↺ Reset to the standard day-off pattern</button>
@@ -2971,7 +2971,7 @@ body::after {
         <div class="sop-step-card">
           <div class="sop-step-title">Status key</div>
           <ul class="sop-list">
-            <li><strong>SHFT:</strong> Present / On Shift. <strong>RDO:</strong> Regular Day Off. <strong>LV:</strong> State Active Duty (SAD) Leave.</li>
+            <li><strong>SHFT:</strong> Present / On Shift. <strong>PASS:</strong> Pass Day (formerly RDO), a paid rest day. <strong>LV:</strong> State Active Duty (SAD) Leave.</li>
             <li><strong>XFER:</strong> Transfer Day. It counts as paid On Shift time and accrues leave; choosing it opens the planner so you can record the destination assignment role.</li>
             <li><strong>TDY:</strong> Drill / TDY. <strong>TRV:</strong> In-Transit travel. <strong>SP:</strong> Special Pass. <strong>INCP:</strong> INCAP (SICK CALL).</li>
             <li><strong>RFRD, TERM, and OFF</strong> are managed by the REFRAD planner; use <strong>Plan REFRAD</strong> to change that plan.</li>
@@ -3063,7 +3063,7 @@ body::after {
        ==================================================================================== -->
   <div class="header-top">
     <div>
-      <div class="calc-title">NY SAD Duty, Leave &amp; Pay Planner <span class="app-version">v1.3.5</span></div>
+      <div class="calc-title">NY SAD Duty, Leave &amp; Pay Planner <span class="app-version">v1.4.0</span></div>
       <div class="calc-sub">All data stays private on this device</div>
     </div>
 
@@ -3100,7 +3100,7 @@ body::after {
   <div class="quick-profile-strip" id="quickProfileStrip">
     <div class="quick-profile-chips" id="quickProfileChips">
       <span class="qp-chip"><span class="qp-label">Member:</span> <strong id="qpName">Not entered</strong></span>
-      <span class="qp-chip"><span class="qp-label">Schedule:</span> <strong id="qpSched">4/3 (6 RDOs)</strong></span>
+      <span class="qp-chip"><span class="qp-label">Schedule:</span> <strong id="qpSched">4/3 (6 Pass Days)</strong></span>
       <span class="qp-chip"><span class="qp-label">Days off:</span> <strong id="qpRdo">Fri – Sat – Sun</strong></span>
       <span class="qp-chip"><span class="qp-label">Leave as of <span data-leave-anchor-short>18 Nov</span>:</span> <strong id="qpLeave">0.00 days</strong></span>
     </div>
@@ -3137,7 +3137,7 @@ body::after {
           <option value="tdy">AT / Drill / TDY</option>
           <option value="transfer">Transfer Day</option>
           <option value="shift">On Shift (Present for Duty)</option>
-          <option value="rdo">RDO</option>
+          <option value="rdo">Pass Day</option>
         </select>
       </div>
 
@@ -3279,7 +3279,7 @@ body::after {
       <div class="planner-key-title">Status symbols</div>
       <ul class="planner-key-list">
         <li><span class="key-chip">SHFT</span> On Shift</li>
-        <li><span class="key-chip">○ RDO</span> Regular Day Off</li>
+        <li><span class="key-chip">○ PASS</span> Pass Day (RDO)</li>
         <li><span class="key-chip">✈ LV</span> SAD Leave</li>
         <li><span class="key-chip">⇄ XFER</span> Transfer Day</li>
         <li><span class="key-chip">▲ TDY</span> Drill / TDY</li>
@@ -3293,7 +3293,7 @@ body::after {
       <ul class="planner-key-terms">
         <li><strong>SAD:</strong> State Active Duty.</li>
         <li><strong>PP:</strong> Pay Period.</li>
-        <li><strong>RDO:</strong> Regular Day Off.</li>
+        <li><strong>PASS:</strong> Pass Day (formerly RDO), a paid rest day.</li>
         <li><strong>REFRAD:</strong> Release from Active Duty.</li>
         <li><strong>DA6:</strong> The duty roster grid shown on desktop.</li>
         <li><strong>Fee-DMNA:</strong> The pay/earnings code used by the New York State Division of Military and Naval Affairs (DMNA). In the pay estimate it is the base pay line.</li>
@@ -3303,8 +3303,8 @@ body::after {
       <div class="planner-key-title">How leave is calculated</div>
       <ul class="planner-key-terms">
         <li><strong>Accrual per pay period:</strong> 8 or more qualifying days earns 1.25 days. 5 to 7 qualifying days earns 0.75 days. Fewer than 5 earns none.</li>
-        <li><strong>Qualifying days:</strong> On Shift, Transfer, SAD Leave, REFRAD report, and In-Transit days. RDO, TDY, and INCAP days do not count, so adding TDY days can lower that pay period's accrual.</li>
-        <li><strong>Leave charged:</strong> Every day marked SAD Leave uses 1 day of leave, including RDOs and holidays inside the range.</li>
+        <li><strong>Qualifying days:</strong> On Shift, Transfer, SAD Leave, REFRAD report, and In-Transit days. Pass Days, TDY, and INCAP days do not count, so adding TDY days can lower that pay period's accrual. Pass Days earned follow the same rule: only Present, SAD Leave, In-Transit, and Special Pass days count, so TDY lowers Pass Days earned too.</li>
+        <li><strong>Leave charged:</strong> Every day marked SAD Leave uses 1 day of leave, including Pass Days and holidays inside the range.</li>
         <li><strong>Cap:</strong> The balance tops out at 49 days. Accrual stops at the cap and resumes once leave is used and the balance drops below 49.</li>
         <li><strong>Deadlines:</strong> Leave packets are due 30 days before the start. OCONUS travel is 60 days. Each leave block shows its own due dates.</li>
       </ul>
@@ -3361,8 +3361,7 @@ body::after {
 /* ====================================================================================
    [EDIT-POLICY-SWITCHES] MASTER ON/OFF SWITCHES FOR RESCINDED 22 OCT 2026 POLICY RULES
    ==================================================================================== */
-const ENABLE_EARNED_RDO_SYSTEM = false;
-const RDO_EARNED_STRICTLY_ON_SHIFT_ONLY = true;
+const ENABLE_EARNED_RDO_SYSTEM = true;
 const PROHIBIT_LEAVE_TOUCHING_RDO = false;
 const ENFORCE_BOOKEND_RULE = true;
 
@@ -3432,7 +3431,7 @@ let pendingExportAction = null;
 const BASE_STATUS_OPTIONS = [
   { id: 'shift',      name: 'Present (On Shift)',            shortName: 'SHFT', leaveQual: true,  rdoQual: true,  paidSad: true,  color: 'var(--surface)', textCol: 'var(--text-main)', border: 'var(--border)' },
   { id: 'transfer',   name: 'Transfer Day',                  shortName: 'XFER', leaveQual: true,  rdoQual: true,  paidSad: true,  color: '#f3e5f5', textCol: '#7b1fa2', border: '#e1bee7' },
-  { id: 'rdo',        name: 'Regular Day Off (RDO)',      shortName: 'RDO',  leaveQual: false, rdoQual: false, paidSad: true,  color: 'var(--status-rdo-bg)', textCol: 'var(--status-rdo-text)', border: 'var(--status-rdo-border)' },
+  { id: 'rdo',        name: 'Pass Day',      shortName: 'PASS',  leaveQual: false, rdoQual: false, paidSad: true,  color: 'var(--status-rdo-bg)', textCol: 'var(--status-rdo-text)', border: 'var(--status-rdo-border)' },
   { id: 'lv',         name: 'SAD Leave',           shortName: 'LV',   leaveQual: true,  rdoQual: true,  paidSad: true,  color: 'var(--status-leave-bg)', textCol: 'var(--status-leave-text)', border: 'var(--status-leave-border)' },
   { id: 'refrad_rpt', name: 'REFRAD Report Date',  shortName: 'RFRD', leaveQual: true,  rdoQual: true,  paidSad: true,  color: 'var(--status-refrad-bg)', textCol: 'var(--status-refrad-text)', border: 'var(--status-refrad-border)', isToolOnly: true },
   { id: 'trv',        name: 'In-Transit (Travel)', shortName: 'TRV',  leaveQual: true,  rdoQual: false, paidSad: true,  color: 'var(--status-transit-bg)', textCol: 'var(--status-transit-text)', border: 'var(--status-transit-border)' },
@@ -4135,7 +4134,7 @@ function updateQuickProfileStrip() {
   const qpLeave = document.getElementById('qpLeave');
 
   if (qpName) qpName.textContent = smName || 'Not entered';
-  if (qpSched) qpSched.textContent = schedType === 'alt' ? '4/3 (6 RDOs)' : '5/2 (4 RDOs)';
+  if (qpSched) qpSched.textContent = schedType === 'alt' ? '4/3 (6 Pass Days)' : '5/2 (4 Pass Days)';
   if (qpRdo) qpRdo.textContent = getRdoPresetLabel(schedType, activeRdoPreset);
   if (qpLeave) qpLeave.textContent = `${(Number.isNaN(startLeave) ? 0 : startLeave).toFixed(2)} days`;
   refreshLeaveAnchorLabels();
@@ -4159,7 +4158,7 @@ function onUserMetadataInput() {
 // 04-schedule-wizard-grid.js
 
 /* Maintainer map:
- * Edit RDO presets, wizard/settings interactions, planner controls, and REFRAD UI
+ * Edit Pass Day presets, wizard/settings interactions, planner controls, and REFRAD UI
  * behavior here. Markup IDs are in source\02-planner-ui.html; policy calculations
  * are in source\05-policy-leave-engine.js. Keep event-handler names and IDs in sync.
  */
@@ -4199,7 +4198,7 @@ function updatePresetDropdownOptions() {
   const schedType = document.getElementById('schedSelect').value;
   const presetSelect = document.getElementById('rdoPresetSelect');
   if (!presetSelect) return;
-  presetSelect.innerHTML = '<option value="">Choose RDOs</option>';
+  presetSelect.innerHTML = '<option value="">Choose Pass Days</option>';
 
   const presets = getRdoPresetList(schedType);
   presets.forEach(o => {
@@ -4316,7 +4315,7 @@ const WIZARD_STEP_NAMES = [
   'Install as App',
   'Mission Type',
   'Task Force',
-  'Schedule & RDOs',
+  'Schedule & Pass Days',
   'SAD Pay & Leave',
   'Pay Period',
   'How-To Offer'
@@ -4825,7 +4824,7 @@ function finishWizard(openSopAfter, resetConfirmed) {
   const chosenRdo = document.getElementById('wizRdoSelect').value || (chosenSched === 'alt' ? 'fri_sun' : 'sat_sun');
   if (wizardIsRerun && wizardInitialSnapshot && !resetConfirmed &&
       (wizardInitialSnapshot.schedType !== chosenSched || wizardInitialSnapshot.rdoPreset !== chosenRdo)) {
-    askConfirm('Reset day statuses?', 'Changing the shift schedule or RDO days resets every day status to the default pattern. Changes to your profile, pay, or leave balance alone keep your statuses.', 'Reset and finish', () => finishWizard(openSopAfter, true));
+    askConfirm('Reset day statuses?', 'Changing the shift schedule or Pass Days resets every day status to the default pattern. Changes to your profile, pay, or leave balance alone keep your statuses.', 'Reset and finish', () => finishWizard(openSopAfter, true));
     return;
   }
   const chosenLeave = document.getElementById('wizStartingLeave').value;
@@ -5182,7 +5181,7 @@ function updateRangeHelperNote() {
   } else if (mode === 'lv') {
     noteEl.innerHTML = 'Applies <strong>SAD Leave</strong> to every date from start through end, including both dates, and calculates the 30-day / 60-day OCONUS deadline.';
   } else if (mode === 'rdo') {
-    noteEl.innerHTML = 'Applies <strong>Regular Day Off (RDO)</strong> to every date from start through end, including both dates.';
+    noteEl.innerHTML = 'Applies <strong>Pass Day</strong> to every date from start through end, including both dates.';
   } else if (mode === 'transfer') {
     noteEl.innerHTML = 'Marks one <strong>Transfer Day</strong> as paid, leave-accruing On Shift time and records the selected assignment role for incentive estimates.';
   } else {
@@ -5772,7 +5771,7 @@ function renderSpConflictStep1() {
   } else {
     titleEl.textContent = '⚠️ Pay Period Not Currently Open';
     const rdoNote = conflict.landedOnRdo
-      ? `That date landed on your regular <strong>RDO</strong> (where this Special Pass would normally auto-apply).`
+      ? `That date landed on your regular <strong>Pass Day</strong> (where this Special Pass would normally auto-apply).`
       : `That date was a regular <strong>On Shift</strong> day.`;
 
     calloutHtml = conflict.mode === 'future_hidden'
@@ -5822,16 +5821,16 @@ function renderSpConflictPastConfirm() {
 
   let warningBody = '';
   if (conflict.landedOnRdo) {
-    titleEl.textContent = '🚨 Past RDO Holiday — Are You Sure?';
+    titleEl.textContent = '🚨 Past Pass Day Holiday — Are You Sure?';
     warningBody = `
-      <strong>${oldDateStr} has already passed and landed on your regular RDO.</strong><br><br>
+      <strong>${oldDateStr} has already passed and landed on your regular Pass Day.</strong><br><br>
       If you already took ${oldDateStr} off using <strong>${stOpt.name}</strong>, you cannot reuse it on ${newShortStr}.
       Moving it will change ${oldDateStr} to <strong>${revertLabel}</strong>. Are you sure you actually worked (or adjusted) that past date?
     `;
   } else {
     titleEl.textContent = '⚠️ Past Date Warning — Are You Sure?';
     warningBody = `
-      <strong>${oldDateStr} has already passed</strong> (it was a regular On Shift day, not an RDO).<br><br>
+      <strong>${oldDateStr} has already passed</strong> (it was a regular On Shift day, not a Pass Day).<br><br>
       Moving <strong>${stOpt.name}</strong> to ${newShortStr} will revert ${oldDateStr} to <strong>${revertLabel}</strong>.
       Are you sure your past DA6 / timecard matches this change?
     `;
@@ -6201,12 +6200,12 @@ function buildAllPayPeriodGrids() {
       <div class="results-box">
         <div class="pp-metrics-grid">
           <div class="metric-box">
-            <div class="metric-label">RDO Auth</div>
+            <div class="metric-label">Pass Day Auth</div>
             <div class="metric-val" id="rdoAuth_${s}">0</div>
             <div class="metric-sub" id="rdoQual_${s}">Standard Sched</div>
           </div>
           <div class="metric-box">
-            <div class="metric-label">RDO Used</div>
+            <div class="metric-label">Pass Day Used</div>
             <div class="metric-val" id="rdoUsed_${s}">0</div>
             <div class="metric-sub" id="rdoDiff_${s}">Matches auth</div>
           </div>
@@ -6223,7 +6222,7 @@ function buildAllPayPeriodGrids() {
             <td id="countShift_${s}">0</td>
           </tr>
           <tr>
-            <td>RDO:</td>
+            <td>Pass Day:</td>
             <td id="countRdo_${s}">0</td>
           </tr>
           <tr>
@@ -6767,7 +6766,7 @@ function findLeaveBookends(statuses, isPass) {
   return found;
 }
 
-// INCAP counts toward RDOs, but it is a sick call: it warns instead of erroring.
+// INCAP counts toward Pass Days, but it is a sick call: it warns instead of erroring.
 function checkRdoLimit(rdoSelected, incapCount, rdoEarned) {
   return {
     plannedOver: rdoSelected - incapCount > rdoEarned,
@@ -6844,25 +6843,25 @@ function describePolicyError(html) {
     [/Leave Bookend|Rescinded 22 OCT/, {
       policy: 'SAD Pass Policy (Eff. 03 DEC 2026) and SAD Leave Policy (Eff. 03 DEC 2026)',
       section: 'Pass Policy Para 1.j; Leave Policy Para 2.c',
-      rule: 'SAD Leave cannot be used on both sides ("bookends") of Pass Day(s) (RDO) and/or a Special Pass (Holiday). Pass Days may be used on the front or back end of leave, but not both.',
+      rule: 'SAD Leave cannot be used on both sides ("bookends") of Pass Day(s) and/or a Special Pass (Holiday). Pass Days may be used on the front or back end of leave, but not both.',
       fix: 'Change the leave day on one side of the pass to On Shift, or move the pass.'
     }],
-    [/RDO Limit Exceeded/, {
+    [/Pass Day Limit Exceeded/, {
       policy: 'SAD Pass Policy (Eff. 03 DEC 2026)',
       section: 'Para 1.b (Table 1-1 Standard, Table 1-2 Alternate 4/3), Para 1.e',
-      rule: 'Pass Days (RDOs) are earned from Present for Duty, SAD Leave, In-Transit, and Special Pass days in the pay period. They must be used in the pay period earned and cannot be carried over or accrued. If you did not earn the Pass Days, the absence must be charged.',
-      fix: 'Reduce the RDOs in this pay period to the number authorized, or change the extra ones to On Shift or Leave.'
+      rule: 'Pass Days are earned from Present for Duty, SAD Leave, In-Transit, and Special Pass days in the pay period. They must be used in the pay period earned and cannot be carried over or accrued. If you did not earn the Pass Days, the absence must be charged.',
+      fix: 'Reduce the Pass Days in this pay period to the number authorized, or change the extra ones to On Shift or Leave.'
     }],
     [/Minimum 3/, {
       policy: 'SAD Pass Policy (Eff. 03 DEC 2026)',
       section: 'Para 1.d',
       rule: 'A Service Member must be present for duty at least 3 days in a pay period to be afforded a paid Pass Day.',
-      fix: 'Add On Shift days or remove the RDOs in this pay period.'
+      fix: 'Add On Shift days or remove the Pass Days in this pay period.'
     }],
     [/In-Transit.*(immediately|MUST|must|Day 2|Day 13)|Modeled/, {
       policy: 'JTF Sentinel Policy Change 2 (01 APR 2026) and SAD Pass Policy (Eff. 03 DEC 2026)',
       section: 'JTF Sentinel Para 9.b (PDF p.3) and 4.e (PDF p.2); Pass Policy Para 1.i',
-      rule: 'In-Transit days connect On Shift with TDY. They cannot sit directly next to an RDO, SAD Leave, or Special Pass day, and a Pass Day cannot be used immediately after an in-transit day. The next day must be Present for Duty.',
+      rule: 'In-Transit days connect On Shift with TDY. They cannot sit directly next to a Pass Day, SAD Leave, or Special Pass day, and a Pass Day cannot be used immediately after an in-transit day. The next day must be Present for Duty.',
       fix: 'Change the neighboring day so In-Transit sits between On Shift and TDY, then recheck.'
     }],
     [/Special Pass Once-Only/, {
@@ -6874,7 +6873,7 @@ function describePolicyError(html) {
     [/Weekend Holiday|Special Holiday Pass Memo/, {
       policy: 'NYS SAD Special Holiday Pass Memo (02 OCT 2026)',
       section: 'Para 2 and 5',
-      rule: 'A holiday must be coded Special Pass, On Shift, or TDY. A weekend holiday cannot be RDO + RDO or pair On Shift with RDO; use Special Pass instead.',
+      rule: 'A holiday must be coded Special Pass, On Shift, or TDY. A weekend holiday cannot be Pass Day + Pass Day or pair On Shift with Pass Day; use Special Pass instead.',
       fix: 'Set the holiday day to Special Pass (or On Shift / TDY where allowed).'
     }],
     [/TDY of \d+\+ Days/, {
@@ -7455,7 +7454,6 @@ function calculateAllPayPeriodsNow() {
       }
     }
 
-    let rdoQualDays = 0;
     let leaveQualDays = 0;
     let shiftCount = 0;
     let rdoSelected = 0;
@@ -7476,7 +7474,6 @@ function calculateAllPayPeriodsNow() {
       updateCardVisual(s, d, stId);
 
       if (stId !== 'unassigned') assignedCount++;
-      if (stObj.rdoQual) rdoQualDays++;
       if (stObj.leaveQual) leaveQualDays++;
 
       if (stId === 'shift' || stId === 'transfer' || stId === 'refrad_rpt') shiftCount++;
@@ -7518,11 +7515,11 @@ function calculateAllPayPeriodsNow() {
           if (s1 === 'rdo' && s2 === 'rdo') {
             flagCard(s, d1Idx);
             flagCard(s, d2Idx);
-            perPpErrors[s].push(`<span class="policy-cite">Weekend Holiday Rule (02 OCT 2026 Memo):</span> ${h.baseName} cannot be RDO + RDO.`);
+            perPpErrors[s].push(`<span class="policy-cite">Weekend Holiday Rule (02 OCT 2026 Memo):</span> ${h.baseName} cannot be Pass Day + Pass Day.`);
           } else if (((s1 === 'shift' || s1 === 'transfer' || s1 === 'refrad_rpt') && s2 === 'rdo') || (s1 === 'rdo' && (s2 === 'shift' || s2 === 'transfer' || s2 === 'refrad_rpt'))) {
             flagCard(s, d1Idx);
             flagCard(s, d2Idx);
-            perPpErrors[s].push(`<span class="policy-cite">Weekend Holiday Rule (02 OCT 2026 Memo):</span> ${h.baseName} cannot pair On Shift with RDO. Replace RDO with Special Pass.`);
+            perPpErrors[s].push(`<span class="policy-cite">Weekend Holiday Rule (02 OCT 2026 Memo):</span> ${h.baseName} cannot pair On Shift with Pass Day. Replace Pass Day with Special Pass.`);
           }
         }
       }
@@ -7530,34 +7527,35 @@ function calculateAllPayPeriodsNow() {
 
     let rdoEarned = 0;
     let rdoSubLabel = '';
-    const tableCite = schedType === 'alt' ? '4/3 Schedule (6 RDO Max)' : '5/2 Schedule (4 RDO Max)';
+    const tableCite = schedType === 'alt' ? '4/3 Schedule (6 Pass Day Max)' : '5/2 Schedule (4 Pass Day Max)';
 
     if (refradSlot !== -1 && s > refradSlot) {
       rdoEarned = 0;
       rdoSubLabel = 'Post-REFRAD';
     } else if (ENABLE_EARNED_RDO_SYSTEM) {
-      const effectiveRdoQual = RDO_EARNED_STRICTLY_ON_SHIFT_ONLY ? shiftCount : rdoQualDays;
-      rdoSubLabel = RDO_EARNED_STRICTLY_ON_SHIFT_ONLY ? `${effectiveRdoQual} On Shift days` : `${effectiveRdoQual} qual days`;
+      // Pass Policy Para 1.c: only Present, SAD Leave, In-Transit and Special Pass days earn Pass Days. TDY and INCAP do not.
+      const passQualDays = shiftCount + sadLeaveCount + termLeaveCount + trvQualCount + spQualCount;
+      rdoSubLabel = `${passQualDays} qual days (${shiftCount} present)`;
 
-      if (RDO_EARNED_STRICTLY_ON_SHIFT_ONLY && shiftCount < 3) {
+      if (shiftCount < 3) {
         rdoEarned = 0;
         if (rdoSelected > 0) {
           for (let d = 0; d < 14; d++) if (effectiveSelections[s][d] === 'rdo') flagCard(s, d);
           perPpErrors[s].push(
             `${policyReferenceLink('SAD Pass Policy (Eff. 03 DEC 2026), Para 1.d:', null)} ` +
-            `Minimum 3 "Present for Duty" (On Shift) days required within a pay period to earn paid Pass Days (currently ${shiftCount} On Shift days, but ${rdoSelected} RDOs selected).`
+            `Minimum 3 "Present for Duty" (On Shift) days required within a pay period to earn paid Pass Days (currently ${shiftCount} On Shift days, but ${rdoSelected} Pass Days selected).`
           );
         }
       } else if (schedType === 'alt') {
-        if (effectiveRdoQual >= 8) rdoEarned = 6;
-        else if (effectiveRdoQual >= 5) rdoEarned = 4;
-        else if (effectiveRdoQual === 4) rdoEarned = 3;
-        else if (effectiveRdoQual === 3) rdoEarned = 1;
+        if (passQualDays >= 8) rdoEarned = 6;
+        else if (passQualDays >= 5) rdoEarned = 5;
+        else if (passQualDays === 4) rdoEarned = 3;
+        else if (passQualDays === 3) rdoEarned = 1;
       } else {
-        if (effectiveRdoQual >= 10) rdoEarned = 4;
-        else if (effectiveRdoQual >= 7) rdoEarned = 3;
-        else if (effectiveRdoQual >= 5) rdoEarned = 2;
-        else if (effectiveRdoQual >= 3) rdoEarned = 1;
+        if (passQualDays >= 10) rdoEarned = 4;
+        else if (passQualDays >= 7) rdoEarned = 3;
+        else if (passQualDays >= 5) rdoEarned = 2;
+        else if (passQualDays >= 3) rdoEarned = 1;
       }
     } else {
       rdoEarned = (schedType === 'alt') ? 6 : 4;
@@ -7634,15 +7632,15 @@ function calculateAllPayPeriodsNow() {
       } else {
         rdoDiffEl.textContent = `${Math.abs(rdoDiff)} over limit!`;
         rdoDiffEl.style.color = 'var(--danger)';
-        // INCAP is a sudden sick call, so it only warns. Planned RDOs over the limit are still an error.
+        // INCAP is a sudden sick call, so it only warns. Planned Pass Days over the limit are still an error.
         const incapCount = effectiveSelections[s].filter(x => x === 'incap').length;
         const limit = checkRdoLimit(rdoSelected, incapCount, rdoEarned);
         if (limit.plannedOver) {
           for (let d = 0; d < 14; d++) if (effectiveSelections[s][d] === 'rdo') flagCard(s, d);
-          perPpErrors[s].push(`${policyReferenceLink(`RDO Limit Exceeded (${tableCite}), SAD Pass Policy (Eff. 03 DEC 2026), Para 1.b:`, null)} Selected ${rdoSelected - incapCount} RDOs, exceeding ${rdoEarned} authorized for this pay period.`);
+          perPpErrors[s].push(`${policyReferenceLink(`Pass Day Limit Exceeded (${tableCite}), SAD Pass Policy (Eff. 03 DEC 2026), Para 1.b:`, null)} Selected ${rdoSelected - incapCount} Pass Days, exceeding ${rdoEarned} authorized for this pay period.`);
         }
         if (limit.incapWarning) {
-          perPpWarnings[s].push(`<span class="policy-cite">INCAP (SICK CALL) After All RDOs Used:</span> INCAP counts as an RDO. If this is a sick call after all RDOs were used, note that one RDO is removed from the following pay period.`);
+          perPpWarnings[s].push(`<span class="policy-cite">INCAP (SICK CALL) After All Pass Days Used:</span> INCAP counts as a Pass Day. If this is a sick call after all Pass Days were used, note that one Pass Day is removed from the following pay period.`);
         }
       }
     }
@@ -7722,7 +7720,7 @@ function calculateAllPayPeriodsNow() {
         flagCard(next.s, next.d);
         perPpErrors[next.s].push(
           `<span class="policy-cite">Rescinded 22 OCT 2026 Pass Policy, Para 1.j &amp; 1.k:</span> ` +
-          `SAD Leave cannot touch RDO or Special Pass days (${curr.label} &amp; ${next.label}).`
+          `SAD Leave cannot touch Pass Day or Special Pass days (${curr.label} &amp; ${next.label}).`
         );
       }
     }
@@ -7734,7 +7732,7 @@ function calculateAllPayPeriodsNow() {
       const cells = timeline.slice(lvEnd, next + 1).map(t => `${t.s}:${t.d}`).join(',');
       const msg =
         `<span class="policy-cite" data-bk="${cells}">Leave Bookend Rule (SAD Pass Policy Para 1.j; SAD Leave Policy Para 2.c):</span> ` +
-        `SAD Leave cannot be on both sides of an RDO and/or Special Pass (${timeline[lvEnd].label} through ${timeline[next].label}). Leave can be preceded and followed by a pass, but not the other way around.`;
+        `SAD Leave cannot be on both sides of a Pass Day and/or Special Pass (${timeline[lvEnd].label} through ${timeline[next].label}). Leave can be preceded and followed by a pass, but not the other way around.`;
       // Show the error on every pay period the bookend spans, not just the last one.
       new Set(timeline.slice(lvEnd, next + 1).map(t => t.s)).forEach(slot => perPpErrors[slot].push(msg));
     });
@@ -7771,7 +7769,7 @@ function calculateAllPayPeriodsNow() {
         hasHardError = true;
         perPpErrors[curr.s].push(
           `${policyReferenceLink('JTF Sentinel Policy Change 2 (01 APR 2026), Para 9.b (PDF p.3):', 3)} ` +
-          `In-Transit day (${curr.label}) cannot be used immediately after an RDO, Leave day, or Special Pass (${prev.label}).`
+          `In-Transit day (${curr.label}) cannot be used immediately after a Pass Day, Leave day, or Special Pass (${prev.label}).`
         );
       }
       if (next && (next.isPassOrSp || next.st === 'lv' || next.st === 'term_lv')) {
@@ -7780,7 +7778,7 @@ function calculateAllPayPeriodsNow() {
         hasHardError = true;
         perPpErrors[curr.s].push(
           `${policyReferenceLink('JTF Sentinel Policy Change 2 (01 APR 2026), Para 9.b (PDF p.3):', 3)} ` +
-          `In-Transit day (${curr.label}) cannot be used immediately before an RDO, Leave day, or Special Pass (${next.label}).`
+          `In-Transit day (${curr.label}) cannot be used immediately before a Pass Day, Leave day, or Special Pass (${next.label}).`
         );
       }
 
@@ -7829,8 +7827,8 @@ function calculateAllPayPeriodsNow() {
           if (rdoIncludesWed) {
             flagCard(curr.s, curr.d);
             perPpErrors[curr.s].push(
-              `${policyReferenceLink('Modeled In-Transit / RDO check; related policy reference: Para 4.e (PDF p.2)', 2)}: ` +
-              `Day 1 (${curr.label}) is In-Transit and Day 2 is TDY, but your regular RDOs include Wednesday. Confirm Wednesday of the previous pay period is switched to On Shift.`
+              `${policyReferenceLink('Modeled In-Transit / Pass Day check; related policy reference: Para 4.e (PDF p.2)', 2)}: ` +
+              `Day 1 (${curr.label}) is In-Transit and Day 2 is TDY, but your regular Pass Days include Wednesday. Confirm Wednesday of the previous pay period is switched to On Shift.`
             );
           } else {
             perPpWarnings[curr.s].push(
@@ -7854,8 +7852,8 @@ function calculateAllPayPeriodsNow() {
         if (prev.st === 'drl') {
           if (rdoIncludesThu) {
             perPpWarnings[curr.s].push(
-              `${policyReferenceLink('Modeled next pay-period / RDO check; related policy reference: Para 4.e (PDF p.2)', 2)}: ` +
-              `Day 13 is TDY and Day 14 (${curr.label}) is In-Transit. Your regular RDOs include Thursday—make sure Day 1 (Thursday) of the next pay period is switched to On Shift.`
+              `${policyReferenceLink('Modeled next pay-period / Pass Day check; related policy reference: Para 4.e (PDF p.2)', 2)}: ` +
+              `Day 13 is TDY and Day 14 (${curr.label}) is In-Transit. Your regular Pass Days include Thursday—make sure Day 1 (Thursday) of the next pay period is switched to On Shift.`
             );
           } else {
             perPpWarnings[curr.s].push(

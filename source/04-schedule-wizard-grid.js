@@ -1,7 +1,7 @@
 // 04-schedule-wizard-grid.js
 
 /* Maintainer map:
- * Edit RDO presets, wizard/settings interactions, planner controls, and REFRAD UI
+ * Edit Pass Day presets, wizard/settings interactions, planner controls, and REFRAD UI
  * behavior here. Markup IDs are in source\02-planner-ui.html; policy calculations
  * are in source\05-policy-leave-engine.js. Keep event-handler names and IDs in sync.
  */
@@ -41,7 +41,7 @@ function updatePresetDropdownOptions() {
   const schedType = document.getElementById('schedSelect').value;
   const presetSelect = document.getElementById('rdoPresetSelect');
   if (!presetSelect) return;
-  presetSelect.innerHTML = '<option value="">Choose RDOs</option>';
+  presetSelect.innerHTML = '<option value="">Choose Pass Days</option>';
 
   const presets = getRdoPresetList(schedType);
   presets.forEach(o => {
@@ -158,7 +158,7 @@ const WIZARD_STEP_NAMES = [
   'Install as App',
   'Mission Type',
   'Task Force',
-  'Schedule & RDOs',
+  'Schedule & Pass Days',
   'SAD Pay & Leave',
   'Pay Period',
   'How-To Offer'
@@ -667,7 +667,7 @@ function finishWizard(openSopAfter, resetConfirmed) {
   const chosenRdo = document.getElementById('wizRdoSelect').value || (chosenSched === 'alt' ? 'fri_sun' : 'sat_sun');
   if (wizardIsRerun && wizardInitialSnapshot && !resetConfirmed &&
       (wizardInitialSnapshot.schedType !== chosenSched || wizardInitialSnapshot.rdoPreset !== chosenRdo)) {
-    askConfirm('Reset day statuses?', 'Changing the shift schedule or RDO days resets every day status to the default pattern. Changes to your profile, pay, or leave balance alone keep your statuses.', 'Reset and finish', () => finishWizard(openSopAfter, true));
+    askConfirm('Reset day statuses?', 'Changing the shift schedule or Pass Days resets every day status to the default pattern. Changes to your profile, pay, or leave balance alone keep your statuses.', 'Reset and finish', () => finishWizard(openSopAfter, true));
     return;
   }
   const chosenLeave = document.getElementById('wizStartingLeave').value;
@@ -1024,7 +1024,7 @@ function updateRangeHelperNote() {
   } else if (mode === 'lv') {
     noteEl.innerHTML = 'Applies <strong>SAD Leave</strong> to every date from start through end, including both dates, and calculates the 30-day / 60-day OCONUS deadline.';
   } else if (mode === 'rdo') {
-    noteEl.innerHTML = 'Applies <strong>Regular Day Off (RDO)</strong> to every date from start through end, including both dates.';
+    noteEl.innerHTML = 'Applies <strong>Pass Day</strong> to every date from start through end, including both dates.';
   } else if (mode === 'transfer') {
     noteEl.innerHTML = 'Marks one <strong>Transfer Day</strong> as paid, leave-accruing On Shift time and records the selected assignment role for incentive estimates.';
   } else {
@@ -1614,7 +1614,7 @@ function renderSpConflictStep1() {
   } else {
     titleEl.textContent = '⚠️ Pay Period Not Currently Open';
     const rdoNote = conflict.landedOnRdo
-      ? `That date landed on your regular <strong>RDO</strong> (where this Special Pass would normally auto-apply).`
+      ? `That date landed on your regular <strong>Pass Day</strong> (where this Special Pass would normally auto-apply).`
       : `That date was a regular <strong>On Shift</strong> day.`;
 
     calloutHtml = conflict.mode === 'future_hidden'
@@ -1664,16 +1664,16 @@ function renderSpConflictPastConfirm() {
 
   let warningBody = '';
   if (conflict.landedOnRdo) {
-    titleEl.textContent = '🚨 Past RDO Holiday — Are You Sure?';
+    titleEl.textContent = '🚨 Past Pass Day Holiday — Are You Sure?';
     warningBody = `
-      <strong>${oldDateStr} has already passed and landed on your regular RDO.</strong><br><br>
+      <strong>${oldDateStr} has already passed and landed on your regular Pass Day.</strong><br><br>
       If you already took ${oldDateStr} off using <strong>${stOpt.name}</strong>, you cannot reuse it on ${newShortStr}.
       Moving it will change ${oldDateStr} to <strong>${revertLabel}</strong>. Are you sure you actually worked (or adjusted) that past date?
     `;
   } else {
     titleEl.textContent = '⚠️ Past Date Warning — Are You Sure?';
     warningBody = `
-      <strong>${oldDateStr} has already passed</strong> (it was a regular On Shift day, not an RDO).<br><br>
+      <strong>${oldDateStr} has already passed</strong> (it was a regular On Shift day, not a Pass Day).<br><br>
       Moving <strong>${stOpt.name}</strong> to ${newShortStr} will revert ${oldDateStr} to <strong>${revertLabel}</strong>.
       Are you sure your past DA6 / timecard matches this change?
     `;
@@ -2043,12 +2043,12 @@ function buildAllPayPeriodGrids() {
       <div class="results-box">
         <div class="pp-metrics-grid">
           <div class="metric-box">
-            <div class="metric-label">RDO Auth</div>
+            <div class="metric-label">Pass Day Auth</div>
             <div class="metric-val" id="rdoAuth_${s}">0</div>
             <div class="metric-sub" id="rdoQual_${s}">Standard Sched</div>
           </div>
           <div class="metric-box">
-            <div class="metric-label">RDO Used</div>
+            <div class="metric-label">Pass Day Used</div>
             <div class="metric-val" id="rdoUsed_${s}">0</div>
             <div class="metric-sub" id="rdoDiff_${s}">Matches auth</div>
           </div>
@@ -2065,7 +2065,7 @@ function buildAllPayPeriodGrids() {
             <td id="countShift_${s}">0</td>
           </tr>
           <tr>
-            <td>RDO:</td>
+            <td>Pass Day:</td>
             <td id="countRdo_${s}">0</td>
           </tr>
           <tr>
@@ -2541,4 +2541,4 @@ function flagCard(s, d) {
     const el = document.getElementById(`dayRow_${view}_${s}_${d}`);
     if (el) el.classList.add('conflict');
   });
-}
+}

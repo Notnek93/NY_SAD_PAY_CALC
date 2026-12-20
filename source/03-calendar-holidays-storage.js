@@ -9,8 +9,7 @@
 /* ====================================================================================
    [EDIT-POLICY-SWITCHES] MASTER ON/OFF SWITCHES FOR RESCINDED 22 OCT 2026 POLICY RULES
    ==================================================================================== */
-const ENABLE_EARNED_RDO_SYSTEM = false;
-const RDO_EARNED_STRICTLY_ON_SHIFT_ONLY = true;
+const ENABLE_EARNED_RDO_SYSTEM = true;
 const PROHIBIT_LEAVE_TOUCHING_RDO = false;
 const ENFORCE_BOOKEND_RULE = true;
 
@@ -80,7 +79,7 @@ let pendingExportAction = null;
 const BASE_STATUS_OPTIONS = [
   { id: 'shift',      name: 'Present (On Shift)',            shortName: 'SHFT', leaveQual: true,  rdoQual: true,  paidSad: true,  color: 'var(--surface)', textCol: 'var(--text-main)', border: 'var(--border)' },
   { id: 'transfer',   name: 'Transfer Day',                  shortName: 'XFER', leaveQual: true,  rdoQual: true,  paidSad: true,  color: '#f3e5f5', textCol: '#7b1fa2', border: '#e1bee7' },
-  { id: 'rdo',        name: 'Regular Day Off (RDO)',      shortName: 'RDO',  leaveQual: false, rdoQual: false, paidSad: true,  color: 'var(--status-rdo-bg)', textCol: 'var(--status-rdo-text)', border: 'var(--status-rdo-border)' },
+  { id: 'rdo',        name: 'Pass Day',      shortName: 'PASS',  leaveQual: false, rdoQual: false, paidSad: true,  color: 'var(--status-rdo-bg)', textCol: 'var(--status-rdo-text)', border: 'var(--status-rdo-border)' },
   { id: 'lv',         name: 'SAD Leave',           shortName: 'LV',   leaveQual: true,  rdoQual: true,  paidSad: true,  color: 'var(--status-leave-bg)', textCol: 'var(--status-leave-text)', border: 'var(--status-leave-border)' },
   { id: 'refrad_rpt', name: 'REFRAD Report Date',  shortName: 'RFRD', leaveQual: true,  rdoQual: true,  paidSad: true,  color: 'var(--status-refrad-bg)', textCol: 'var(--status-refrad-text)', border: 'var(--status-refrad-border)', isToolOnly: true },
   { id: 'trv',        name: 'In-Transit (Travel)', shortName: 'TRV',  leaveQual: true,  rdoQual: false, paidSad: true,  color: 'var(--status-transit-bg)', textCol: 'var(--status-transit-text)', border: 'var(--status-transit-border)' },
@@ -783,7 +782,7 @@ function updateQuickProfileStrip() {
   const qpLeave = document.getElementById('qpLeave');
 
   if (qpName) qpName.textContent = smName || 'Not entered';
-  if (qpSched) qpSched.textContent = schedType === 'alt' ? '4/3 (6 RDOs)' : '5/2 (4 RDOs)';
+  if (qpSched) qpSched.textContent = schedType === 'alt' ? '4/3 (6 Pass Days)' : '5/2 (4 Pass Days)';
   if (qpRdo) qpRdo.textContent = getRdoPresetLabel(schedType, activeRdoPreset);
   if (qpLeave) qpLeave.textContent = `${(Number.isNaN(startLeave) ? 0 : startLeave).toFixed(2)} days`;
   refreshLeaveAnchorLabels();
@@ -803,4 +802,4 @@ function onUserMetadataInput() {
   updateQuickProfileStrip();
   if (typeof calculateAllPayPeriods === 'function') calculateAllPayPeriods();
   saveStateToLocalStorage();
-}
+}

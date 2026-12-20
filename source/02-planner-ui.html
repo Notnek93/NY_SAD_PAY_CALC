@@ -133,20 +133,20 @@
         </div>
       </div>
 
-      <!-- Step 3: Schedule & RDOs -->
+      <!-- Step 3: Schedule & Pass Days -->
       <div class="wizard-step" id="wizardStep_5">
-        <h3 class="wizard-step-title">5. Shift Schedule &amp; Regular RDOs</h3>
-        <p class="wizard-step-desc">Choose your shift cadence and regular RDO block. Holiday Special Passes on regular RDOs can auto-apply where eligible.</p>
+        <h3 class="wizard-step-title">5. Shift Schedule &amp; Regular Pass Days</h3>
+        <p class="wizard-step-desc">Choose your shift cadence and regular Pass Day block. Holiday Special Passes on regular Pass Days can auto-apply where eligible.</p>
         <div class="wizard-form-stack">
           <div class="field-group">
             <label for="wizSchedSelect">Shift Schedule Type</label>
             <select id="wizSchedSelect" class="top-select" onchange="onWizardSchedChange()">
-              <option value="alt">10–12 Hr Shift — 4/3 (6 RDOs / PP)</option>
-              <option value="std">8 Hr Shift — 5/2 (4 RDOs / PP)</option>
+              <option value="alt">10–12 Hr Shift — 4/3 (6 Pass Days / PP)</option>
+              <option value="std">8 Hr Shift — 5/2 (4 Pass Days / PP)</option>
             </select>
           </div>
           <div class="field-group">
-            <label for="wizRdoSelect">Regular RDO Preset</label>
+            <label for="wizRdoSelect">Regular Pass Day Preset</label>
             <select id="wizRdoSelect" class="top-select"></select>
           </div>
         </div>
@@ -412,8 +412,8 @@
         <div class="field-group">
           <label for="schedSelect">Shift schedule</label>
           <select id="schedSelect" class="top-select" onfocus="this.dataset.previousValue=this.value" onchange="onScheduleTypeChange(this)">
-            <option value="alt">10–12 Hr Shift — 4/3 (6 RDOs / PP)</option>
-            <option value="std">8 Hr Shift — 5/2 (4 RDOs / PP)</option>
+            <option value="alt">10–12 Hr Shift — 4/3 (6 Pass Days / PP)</option>
+            <option value="std">8 Hr Shift — 5/2 (4 Pass Days / PP)</option>
           </select>
           <span class="field-helper">Changing this resets the day statuses in all open pay periods to the default pattern.</span>
         </div>
@@ -427,7 +427,7 @@
         <div class="field-group">
           <label for="rdoPresetSelect">Regular day-off pattern for all open pay periods</label>
           <select id="rdoPresetSelect" class="top-select" onchange="if(this.value) applyRdoPresetAll(this.value)">
-            <option value="">Choose RDOs</option>
+            <option value="">Choose Pass Days</option>
           </select>
         </div>
         <button type="button" class="btn-action" onclick="confirmApplyDefaultPatternAll()">↺ Reset to the standard day-off pattern</button>
@@ -627,7 +627,7 @@
         <div class="sop-step-card">
           <div class="sop-step-title">Status key</div>
           <ul class="sop-list">
-            <li><strong>SHFT:</strong> Present / On Shift. <strong>RDO:</strong> Regular Day Off. <strong>LV:</strong> State Active Duty (SAD) Leave.</li>
+            <li><strong>SHFT:</strong> Present / On Shift. <strong>PASS:</strong> Pass Day (formerly RDO), a paid rest day. <strong>LV:</strong> State Active Duty (SAD) Leave.</li>
             <li><strong>XFER:</strong> Transfer Day. It counts as paid On Shift time and accrues leave; choosing it opens the planner so you can record the destination assignment role.</li>
             <li><strong>TDY:</strong> Drill / TDY. <strong>TRV:</strong> In-Transit travel. <strong>SP:</strong> Special Pass. <strong>INCP:</strong> INCAP (SICK CALL).</li>
             <li><strong>RFRD, TERM, and OFF</strong> are managed by the REFRAD planner; use <strong>Plan REFRAD</strong> to change that plan.</li>
@@ -719,7 +719,7 @@
        ==================================================================================== -->
   <div class="header-top">
     <div>
-      <div class="calc-title">NY SAD Duty, Leave &amp; Pay Planner <span class="app-version">v1.3.5</span></div>
+      <div class="calc-title">NY SAD Duty, Leave &amp; Pay Planner <span class="app-version">v1.4.0</span></div>
       <div class="calc-sub">All data stays private on this device</div>
     </div>
 
@@ -756,7 +756,7 @@
   <div class="quick-profile-strip" id="quickProfileStrip">
     <div class="quick-profile-chips" id="quickProfileChips">
       <span class="qp-chip"><span class="qp-label">Member:</span> <strong id="qpName">Not entered</strong></span>
-      <span class="qp-chip"><span class="qp-label">Schedule:</span> <strong id="qpSched">4/3 (6 RDOs)</strong></span>
+      <span class="qp-chip"><span class="qp-label">Schedule:</span> <strong id="qpSched">4/3 (6 Pass Days)</strong></span>
       <span class="qp-chip"><span class="qp-label">Days off:</span> <strong id="qpRdo">Fri – Sat – Sun</strong></span>
       <span class="qp-chip"><span class="qp-label">Leave as of <span data-leave-anchor-short>18 Nov</span>:</span> <strong id="qpLeave">0.00 days</strong></span>
     </div>
@@ -793,7 +793,7 @@
           <option value="tdy">AT / Drill / TDY</option>
           <option value="transfer">Transfer Day</option>
           <option value="shift">On Shift (Present for Duty)</option>
-          <option value="rdo">RDO</option>
+          <option value="rdo">Pass Day</option>
         </select>
       </div>
 
@@ -935,7 +935,7 @@
       <div class="planner-key-title">Status symbols</div>
       <ul class="planner-key-list">
         <li><span class="key-chip">SHFT</span> On Shift</li>
-        <li><span class="key-chip">○ RDO</span> Regular Day Off</li>
+        <li><span class="key-chip">○ PASS</span> Pass Day (RDO)</li>
         <li><span class="key-chip">✈ LV</span> SAD Leave</li>
         <li><span class="key-chip">⇄ XFER</span> Transfer Day</li>
         <li><span class="key-chip">▲ TDY</span> Drill / TDY</li>
@@ -949,7 +949,7 @@
       <ul class="planner-key-terms">
         <li><strong>SAD:</strong> State Active Duty.</li>
         <li><strong>PP:</strong> Pay Period.</li>
-        <li><strong>RDO:</strong> Regular Day Off.</li>
+        <li><strong>PASS:</strong> Pass Day (formerly RDO), a paid rest day.</li>
         <li><strong>REFRAD:</strong> Release from Active Duty.</li>
         <li><strong>DA6:</strong> The duty roster grid shown on desktop.</li>
         <li><strong>Fee-DMNA:</strong> The pay/earnings code used by the New York State Division of Military and Naval Affairs (DMNA). In the pay estimate it is the base pay line.</li>
@@ -959,8 +959,8 @@
       <div class="planner-key-title">How leave is calculated</div>
       <ul class="planner-key-terms">
         <li><strong>Accrual per pay period:</strong> 8 or more qualifying days earns 1.25 days. 5 to 7 qualifying days earns 0.75 days. Fewer than 5 earns none.</li>
-        <li><strong>Qualifying days:</strong> On Shift, Transfer, SAD Leave, REFRAD report, and In-Transit days. RDO, TDY, and INCAP days do not count, so adding TDY days can lower that pay period's accrual.</li>
-        <li><strong>Leave charged:</strong> Every day marked SAD Leave uses 1 day of leave, including RDOs and holidays inside the range.</li>
+        <li><strong>Qualifying days:</strong> On Shift, Transfer, SAD Leave, REFRAD report, and In-Transit days. Pass Days, TDY, and INCAP days do not count, so adding TDY days can lower that pay period's accrual. Pass Days earned follow the same rule: only Present, SAD Leave, In-Transit, and Special Pass days count, so TDY lowers Pass Days earned too.</li>
+        <li><strong>Leave charged:</strong> Every day marked SAD Leave uses 1 day of leave, including Pass Days and holidays inside the range.</li>
         <li><strong>Cap:</strong> The balance tops out at 49 days. Accrual stops at the cap and resumes once leave is used and the balance drops below 49.</li>
         <li><strong>Deadlines:</strong> Leave packets are due 30 days before the start. OCONUS travel is 60 days. Each leave block shows its own due dates.</li>
       </ul>

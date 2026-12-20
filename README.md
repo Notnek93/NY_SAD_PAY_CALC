@@ -74,7 +74,7 @@ Select a date and choose the status that best reflects the plan. Common labels a
 | Label | Meaning in the planner |
 | --- | --- |
 | SHFT | Present / On Shift |
-| RDO | Regular Day Off |
+| RDO | Regular Day Off (the SAD Pass Policy calls these Pass Days) |
 | LV | SAD Leave |
 | TDY | Drill / TDY |
 | TRV | In-Transit travel |
@@ -217,6 +217,17 @@ For Empire Shield and deployments, the same rule applies: start with the mission
 ## Changelog
 
 Version numbers: small fixes and tweaks bump the last digit (1.0.1), new features bump the middle digit (1.1.0), and a complete overhaul bumps the first digit (2.0.0).
+
+### v1.4.0
+
+Pass Days earned now follow the Pass Policy, leave bookend errors show on every pay period they touch, and the highlighted-issue popup helps fix them.
+
+- `source/03-calendar-holidays-storage.js`: `ENABLE_EARNED_RDO_SYSTEM` is now on. It was off, so every pay period was handed the full 4 (5/2) or 6 (4/3) Pass Days no matter what was scheduled. `RDO_EARNED_STRICTLY_ON_SHIFT_ONLY` was removed. The Pass status is now named "Pass Day" with the short code PASS (the SAD Pass Policy of 03 DEC 2026 uses Pass for what the planner called RDO).
+- `source/05-policy-leave-engine.js`: Pass Days earned are counted from Present, SAD Leave, Terminal Leave, In-Transit, and Special Pass days (Pass Policy Para 1.c). TDY and INCAP days do not count, so TDY lowers the Pass Days earned. At least 3 Present for Duty days are still required (Para 1.d). The 5/2 table matches Table 1-1 (10 days = 4, 7-9 = 3, 5-6 = 2, 3-4 = 1). The 4/3 table matches Table 1-2 (8 = 6, 5-7 = 5, 4 = 3, 3 = 1); 5-7 days used to give 4.
+- `source/05-policy-leave-engine.js`, `source/02-planner-ui.html`, `source/04-schedule-wizard-grid.js`: "RDO" wording in labels, messages, the key panel, and the wizard now reads "Pass Day" (for example "Pass Day Auth", "Pass Day Limit Exceeded"). `README.md` notes the new term. Internal ids and saved data keep the `rdo` name, so existing saves and backups still load.
+- `source/05-policy-leave-engine.js`: the leave bookend error (leave, pass, leave) is added to every pay period the sequence spans. It used to appear only on the last one.
+- `source/05-policy-leave-engine.js`: for a bookend error, Review Highlighted Issue now asks "Which date do you want to change to On Shift?" and lists each date in the sequence with its current status. Tapping a date changes it, closes the popup, and rechecks the plan (`buildBookendFixHtml()`, `fixBookendDay()`).
+- Rebuilt `index.html`, `distribution/`, `sw.js` and `pay-data.js` with `build.ps1`.
 
 ### v1.3.5
 
