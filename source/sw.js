@@ -40,6 +40,24 @@ self.addEventListener("fetch", (event) => {
   const reqUrl = new URL(event.request.url);
   if (reqUrl.origin !== self.location.origin) return;
 
+  // Pages and scripts go network-first so a returning user never runs outdated planner rules
+  // (including the policy check) while online; the cache is only the offline fallback.
+  const isAppCode = event.request.mode === "navigate" || /\.(html|js)$/.test(reqUrl.pathname) || reqUrl.pathname.endsWith("/");
+  if (isAppCode) {
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => {
+          if (response && response.ok) {
+            const responseClone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone));
+          }
+          return response;
+        })
+        .catch(() => caches.match(event.request).then((cached) => cached || caches.match("./index.html")))
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
       const networkResponse = fetch(event.request)
